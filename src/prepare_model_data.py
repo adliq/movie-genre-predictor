@@ -48,13 +48,12 @@ def encode_genres(genres, labels):
     return target
 
 
-if __name__ == "__main__":
-    project_root = Path(__file__).resolve().parent.parent
-    processed_dir = project_root / "data" / "processed"
+def prepare_splits(processed_dir, output_dir):
+    processed_dir = str(processed_dir).rstrip("/")
 
     movies = load_movies(
-        processed_dir / "train_clean.csv",
-        processed_dir / "test_clean.csv",
+        f"{processed_dir}/train_clean.csv",
+        f"{processed_dir}/test_clean.csv",
     )
 
     for column in ["genre_names", "belongs_to_collection"]:
@@ -124,7 +123,6 @@ if __name__ == "__main__":
         print("Movies with zero target genres:", split["targets"].map(sum).eq(0).sum())
 
 
-    output_dir  = project_root / "data" / "modeling"
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -149,7 +147,6 @@ if __name__ == "__main__":
     print(f"Saved {len(labels)} labels to {label_path}")
 
 
-
-
-
-
+if __name__ == "__main__":
+    project_root = Path(__file__).resolve().parent.parent
+    prepare_splits(project_root / "data" / "processed", project_root / "data" / "modeling")
