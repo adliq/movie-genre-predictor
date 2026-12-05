@@ -1,6 +1,6 @@
 # Movie Genre Predictor
 
-**Adli Qanadilo · Virginia Tech · ECE 5874 Data Engineering Project**
+**Adli Qanadilo · Virginia Tech · ECE 5874 Data Engineering Project username: adliq** 
 
 ## Project Function
 
