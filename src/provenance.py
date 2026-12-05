@@ -1,3 +1,6 @@
+# writes a provenance json with file hashes and dataset dimensions
+# records inputs and outputs from local data processing
+
 from pathlib import Path
 from datetime import datetime, timezone
 import hashlib

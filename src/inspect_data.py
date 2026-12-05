@@ -1,3 +1,6 @@
+# cleans local tmdb plots and genre labels
+# writes accepted and rejected movies to separate csv files
+
 from pathlib import Path
 import pandas as pd
 import ast

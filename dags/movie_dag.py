@@ -1,4 +1,7 @@
-"""Orchestrate movie ingestion, cleaning, split preparation, and baseline evaluation."""
+# runs the airflow pipeline from s3 ingest through baseline training
+# loads model metrics into mysql for tableau
+
+"""Run the movie pipeline and publish model metrics to MySQL."""
 
 import sys
 from datetime import datetime, timezone
@@ -15,7 +18,10 @@ try:
 except ImportError:
     from airflow.operators.python import PythonOperator
 
-SOURCE_DIR = Path(__file__).resolve().parent.parent / "src"
+DAGS_DIR = Path(__file__).resolve().parent
+SOURCE_DIR = DAGS_DIR / "src"
+if not (SOURCE_DIR / "movie_batch_ingest.py").is_file():
+    SOURCE_DIR = DAGS_DIR.parent / "src"
 
 
 def ingest():
@@ -67,6 +73,13 @@ def train_baseline():
             print(f"Saved s3://{destination}")
 
 
+def push_to_db():
+    sys.path.insert(0, str(SOURCE_DIR))
+    from load_movie_metrics_db import load_model_metrics
+
+    load_model_metrics()
+
+
 default_args = {
     "start_date": datetime(2026, 1, 1, tzinfo=timezone.utc),
 }
@@ -104,4 +117,10 @@ baseline_etl = PythonOperator(
     dag=dag,
 )
 
-ingest_etl >> clean_etl >> prepare_etl >> baseline_etl
+load_metrics_etl = PythonOperator(
+    task_id="push_to_db",
+    python_callable=push_to_db,
+    dag=dag,
+)
+
+ingest_etl >> clean_etl >> prepare_etl >> baseline_etl >> load_metrics_etl

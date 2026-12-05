@@ -1,3 +1,6 @@
+# trains a tf-idf logistic regression baseline for genre prediction
+# tunes the threshold on validation data and exports test metrics
+
 import argparse
 import json
 from pathlib import Path

@@ -1,3 +1,6 @@
+# cleans movie plots and genre labels from the s3 ingest folder
+# writes accepted and rejected records back to s3
+
 import ast
 import json
 import re

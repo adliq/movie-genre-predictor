@@ -1,3 +1,6 @@
+# encodes movie genres as multilabel targets
+# exports train validation and test splits that keep collections together
+
 import pandas as pd
 from pathlib import Path
 import json

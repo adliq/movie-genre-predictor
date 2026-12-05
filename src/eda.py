@@ -1,3 +1,6 @@
+# summarizes genres and overview lengths in the cleaned movie data
+# exports charts and a genre frequency csv
+
 from pathlib import Path
 import json
 

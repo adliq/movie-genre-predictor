@@ -1,7 +1,5 @@
-
-
-# test the trained model on a single plot description input a short description of a movie plot and return the 
-# predicted genres with their associated score
+# loads the saved distilbert model to predict genres from a plot
+# returns genres above the saved threshold with their scores
 
 import json
 from pathlib import Path

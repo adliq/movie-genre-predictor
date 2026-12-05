@@ -1,3 +1,6 @@
+# validates required columns in the raw tmdb csv files
+# copies both validated batches to the s3 ingest folder
+
 import pandas as pd
 from s3fs import S3FileSystem
 

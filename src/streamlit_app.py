@@ -1,7 +1,5 @@
-# Streamlit app for predicting movie genres from plot descriptions using a trained distilbert model.
-
-#Run with python -m streamlit run src/streamlit_app.py
-
+# lets users enter a movie plot and view predicted genres and scores
+# run with python -m streamlit run src/streamlit_app.py
 
 import streamlit as st
  
