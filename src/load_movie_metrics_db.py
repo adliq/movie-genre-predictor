@@ -9,10 +9,10 @@ from math import isfinite
 S3_OUTPUTS = "s3://adliq-s3/Project/outputs"
 MODEL_FOLDERS = {"Baseline": "baseline", "DistilBERT": "distilbert_10epoch_best"}
 # Fill in the current password only in the deployed EC2 copy.
-MYSQL_HOST = "database-1.cwgvgleixj0c.us-east-1.rds.amazonaws.com"
-MYSQL_PORT = 3306
-MYSQL_DATABASE = "adliq"
-MYSQL_USER = "admin"
+MYSQL_HOST = "database-1.cwgvgleixj0c.us-east-1.rds.amazonaws.com" # add hostname
+MYSQL_PORT = 3306 # add port
+MYSQL_DATABASE = "adliq" # add database name
+MYSQL_USER = "admin" # add username
 MYSQL_PASSWORD = ""  # Set this in the EC2 copy of load_movie_metrics_db.py
 
 CREATE_SUMMARY = """
